@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Gateway</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;font-family:Arial,Helvetica,sans-serif;color:#263244}
+.wrap{max-width:560px;margin:18px auto;padding:0 12px 28px}
+.shell{background:#fff;border:1px solid #e0e6ed;border-radius:25px;overflow:hidden;box-shadow:0 10px 30px #17203318}
+.top{height:92px;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;background:#fbfcfe}
+.pill{border:1px solid #b8ead8;background:#eafff5;color:#176d56;border-radius:30px;padding:9px 17px;font-weight:800;font-size:14px;letter-spacing:.3px}
+.refresh{font-size:24px;color:#94a1b2}
+.hero{background:linear-gradient(110deg,#2862e9,#5143df);color:white;text-align:center;padding:27px 16px 30px}
+.hero h1{font-size:28px;margin:0 0 7px}.hero p{margin:0;color:#dce5ff;font-size:16px}
+.content{padding:30px 26px 34px}
+.timer{border:1px solid #f0e7b7;background:#fffdf1;border-radius:22px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;color:#4d5969;font-size:15px}
+.timer span:first-child{display:flex;align-items:center;gap:9px}.clock{color:#b58a36;font-size:20px}
+#time{background:#fff;border:1px solid #f1e9ca;border-radius:15px;padding:8px 17px;color:#96601f;font-size:19px;font-weight:800;box-shadow:0 2px 6px #00000008}
+.customer{background:#fafbfd;border:1px solid #e1e6ed;border-radius:23px;padding:17px 21px;margin-bottom:38px}
+.info{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:17px}.info+ .info{border-top:1px solid #e8edf2;padding-top:17px;margin-top:5px}
+.info span{color:#788493}.info b{color:#202a39;text-align:right}.name{border:1px solid #e2e7ee;background:#fff;border-radius:14px;padding:7px 13px}
+.amount{display:flex;justify-content:space-between;align-items:center;background:#182236;color:#fff;border-radius:22px;padding:24px 22px;margin-bottom:39px;box-shadow:0 5px 10px #11182718}
+.amount span{font-size:17px}.amount strong{font-size:32px;color:#40d6a4;white-space:nowrap}
+.section-title{font-size:16px;font-weight:800;letter-spacing:.4px;color:#566170;margin:0 0 13px}
+.upi{display:flex;gap:12px;margin-bottom:40px}.upi input{min-width:0;flex:1}
+input{border:1.5px solid #cfd7e0;background:#fbfcfe;border-radius:17px;padding:17px 19px;font-size:16px;color:#263244;outline:none;width:100%}
+.copy,.submit{background:#2863e5;color:white;border-radius:18px;font-size:17px;font-weight:800;padding:16px 22px;border:0;box-shadow:0 4px 10px #2863e52b;cursor:pointer}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-bottom:38px}
+.app{height:91px;background:white;border:1px solid #e0e4ea;border-radius:24px;box-shadow:0 2px 4px #1118270c;font-size:22px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:14px}
+
+.brandlogo{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.brandlogo svg{display:block;flex:none}
+.paytm-word{font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#002970}
+.paytm-word .tm{color:#00baf2}
+.phonepe-word{font-size:21px;font-weight:800;color:#5f259f;letter-spacing:-.7px}
+.gpay-word{font-size:21px;font-weight:700;color:#3c4043;letter-spacing:-.6px}
+
+.utr-title{font-size:15px;font-weight:800;color:#45515f;margin-bottom:15px;line-height:1.4}
+.utr-title span{color:#2863d7}
+.submit{width:100%;margin-top:26px;padding:21px 14px;font-size:19px}
+.result{display:none;margin-top:14px;border-radius:12px;padding:14px;font-size:14px;line-height:1.5}
+.result.pending{display:block;background:#eef5ff;border:1px solid #cbdcff;color:#174a9e}
+.result.error{display:block;background:#fff3f2;border:1px solid #ffd1cc;color:#a12a20}
+.success-pop{position:fixed;z-index:9999;left:50%;top:22px;transform:translate(-50%,-18px) scale(.96);width:min(calc(100% - 32px),460px);padding:20px 22px 18px;border-radius:18px;background:#168344;color:#fff;box-shadow:0 16px 42px #063d2580;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+.success-pop.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.success-pop .check{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffffff26;border:2px solid #fff;font-size:27px;font-weight:800;margin-bottom:8px}
+.success-pop strong{display:block;font-size:21px;line-height:1.25;margin-bottom:5px}
+.success-pop small{display:block;font-size:13px;line-height:1.45;color:#e8fff0}
+.success-pop button{margin-top:12px;background:#fff;color:#126b37;border:0;border-radius:9px;padding:9px 20px;font-weight:800;font-size:14px}
+@media(prefers-reduced-motion:reduce){.success-pop{transition:none}}
+.notice{margin-top:18px;padding:12px;border-radius:12px;background:#fff8e8;border:1px solid #f3d99d;color:#805700;font-size:12px;line-height:1.5}
+.qr-wrap{text-align:center;margin:24px 0 4px}.qr-wrap h3{font-size:15px;color:#566170}
+#qrcode{display:inline-block;padding:9px;border:1px solid #e1e6ed;border-radius:12px}
+@media(max-width:390px){.content{padding:22px 18px 26px}.amount{padding:20px 16px}.amount span{font-size:15px}.amount strong{font-size:27px}.app{height:80px}.info{font-size:15px}.upi{gap:8px}.copy{padding:13px 15px;font-size:15px}}
+</style></head>
+<body><div id="successPopup" class="success-pop" role="status" aria-live="polite"><span class="check">✓</span><strong>UTR Submitted Successfully!</strong><small>Payment status: Pending verification. Please wait for the merchant to verify the transaction.</small><button type="button" id="closePopup">OK</button></div><main class="wrap"><section class="shell">
+<div class="top"><div class="pill">◈ &nbsp; SECURE GATEWAY</div><div class="refresh">⟳</div></div>
+<header class="hero"><h1>Payment Gateway</h1><p>Instant &amp; Safe Processing</p></header>
+<div class="content">
+<div class="timer"><span><span class="clock">◷</span> Order will be close in:</span><b id="time">10:00</b></div>
+<div class="customer">
+<div class="info"><span>Customer Name</span><b class="name" id="customer">Mamun</b></div>
+<div class="info"><span>Loan Name</span><b id="loan">SB LOAN</b></div>
+</div>
+<div class="amount"><span>Total Payable Amount</span><strong id="amount">₹ 7,500</strong></div>
+<div class="section-title">PAYABLE UPI ID</div>
+<div class="upi"><input id="vpa" readonly value="9378019269-7@ybl"><button class="copy" id="copy">▣ Copy</button></div>
+<div class="section-title">PAY WITH ANY UPI APP</div>
+<div class="apps">
+<button class="app paytm" data-app="Paytm" aria-label="Pay with Paytm"><span class="brandlogo"><span class="paytm-word">pay<span class="tm">tm</span></span></span></button>
+<button class="app phonepe" data-app="PhonePe" aria-label="Pay with PhonePe"><span class="brandlogo"><svg width="39" height="39" viewBox="0 0 40 40" role="img" aria-label="PhonePe symbol"><circle cx="20" cy="20" r="19" fill="#5F259F"/><text x="20" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">पे</text></svg><span class="phonepe-word">PhonePe</span></span></button>
+<button class="app gpay" data-app="Google Pay" aria-label="Pay with Google Pay"><span class="brandlogo"><svg width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="Google G logo"><path fill="#4285F4" d="M44.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.5c-.5 2.7-2 5-4.3 6.5v5.4h7c4.1-3.8 6.3-9.3 6.3-15.9z"/><path fill="#34A853" d="M24 45c5.9 0 10.8-2 14.4-5.4l-7-5.4c-1.9 1.3-4.3 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-8.9H4.6v5.6C8.2 40.1 15.5 45 24 45z"/><path fill="#FBBC05" d="M11.8 27.4a13 13 0 0 1 0-8.8V13H4.6a21 21 0 0 0 0 20z"/><path fill="#EA4335" d="M24 9.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.8 3.2 29.9 1 24 1 15.5 1 8.2 5.9 4.6 13l7.2 5.6C13.5 13.5 18.3 9.7 24 9.7z"/></svg><span class="gpay-word">Pay</span></span></button>
+<button class="app other" data-app="Other UPI" aria-label="Pay with another UPI app"><span class="brandlogo"><svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="UPI symbol"><rect x="2" y="5" width="36" height="30" rx="7" fill="#13866c"/><path d="M11 13h18M11 20h18M11 27h11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><span style="color:#13866c;font-weight:800;font-size:20px">Other UPI</span></span></button>
+</div>
+<div class="utr-title"><span>▣</span> Fill UTR / Reference Number after payment</div>
+<input id="utr" placeholder="e.g. 3241XXXXXXX12" maxlength="40" autocomplete="off">
+<button class="submit" id="submit">Submit Payment UTR &nbsp; →</button>
+<div class="result" id="result" role="status" aria-live="polite"></div>
+<div class="qr-wrap"><h3>Scan QR Code to Pay</h3><div id="qrcode"></div></div>
+<div class="notice"><b>Important:</b> UTR submission does not confirm that money was received. This static demo cannot verify a bank payment or securely store UTRs. Verify the transaction in your bank or merchant account before marking it paid.</div>
+</div></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(()=>{const p=new URLSearchParams(location.search),customer=p.get('name')||'Mamun',amount=Number(p.get('amount')||7500),loan=p.get('loan')||p.get('note')||'SB LOAN',vpa=p.get('upi')||'9378019269-7@ybl',payee=p.get('payee')||'Payment Receiver',ref=p.get('ref')||'ORDER001';
+document.getElementById('customer').textContent=customer;document.getElementById('loan').textContent=loan;document.getElementById('amount').textContent='₹ '+(Number.isFinite(amount)?amount.toLocaleString('en-IN'):'7,500');document.getElementById('vpa').value=vpa;
+const q=new URLSearchParams({pa:vpa,pn:payee,am:(Number.isFinite(amount)&&amount>0?amount:7500).toFixed(2),cu:'INR',tn:loan+' '+ref,tr:ref}),link='upi://pay?'+q.toString();
+if(window.QRCode)new QRCode(document.getElementById('qrcode'),{text:link,width:160,height:160});
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(vpa)}catch(e){document.getElementById('vpa').select();document.execCommand('copy')}document.getElementById('copy').textContent='Copied ✓'};
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{location.href=link});
+function result(msg,type){const e=document.getElementById('result');e.className='result '+type;e.textContent=msg}
+const popup=document.getElementById('successPopup');
+document.getElementById('closePopup').onclick=()=>popup.classList.remove('show');
+document.getElementById('submit').onclick=()=>{const v=document.getElementById('utr').value.trim();if(!v){popup.classList.remove('show');result('Please enter your UTR / reference number.','error');return}if(!/^[a-zA-Z0-9-]{6,40}$/.test(v)){popup.classList.remove('show');result('Please enter a reference number containing 6–40 letters or numbers.','error');return}result('Reference: '+v+' — submitted for verification. Payment is not confirmed until the merchant verifies receipt of funds.','pending');popup.classList.add('show')};
+let s=600;setInterval(()=>{if(s>0)s--;document.getElementById('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+})();
+</script></body></html>
